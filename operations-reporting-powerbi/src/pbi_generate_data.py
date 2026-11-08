@@ -61,10 +61,13 @@ def make_cases(rng, clients, investigators, services, n=6000):
     opened = START + pd.to_timedelta((t * days).astype(int), unit="D")
     svc = services.sample(n, replace=True, weights=[0.45, 0.25, 0.2, 0.1], random_state=SEED).reset_index(drop=True)
     cli = clients.sample(n, replace=True, random_state=SEED + 1).reset_index(drop=True)
-    inv = investigators.sample(n, replace=True, random_state=SEED + 2).reset_index(drop=True)
     opened = pd.Series(opened[:n]).reset_index(drop=True)
-    # an investigator can't work a case before being hired: push open date forward
-    opened = opened.where(opened >= inv["hire_date"], inv["hire_date"] + pd.Timedelta(days=7))
+    # assign each case to an investigator already employed when it opened
+    # (an earlier version pushed open dates forward instead, which piled a
+    # backlog onto new hires -- the Power BI utilization page exposed it at >100%)
+    hires = investigators["hire_date"].values
+    pick = [rng.choice(np.flatnonzero(hires <= d)) for d in opened.values]
+    inv = investigators.iloc[pick].reset_index(drop=True)
     hours = np.round(svc["typical_hours"] * rng.lognormal(0, 0.35, n), 1)
     turnaround = np.maximum(1, np.round(rng.gamma(3.0, 4.0, n) + 0.4 * hours)).astype(int)
     closed = opened + pd.to_timedelta(turnaround, unit="D")

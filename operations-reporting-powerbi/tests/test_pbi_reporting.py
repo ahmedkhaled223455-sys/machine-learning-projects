@@ -86,3 +86,12 @@ def test_every_reference_kpi_has_a_dax_measure():
               "Cases Opened", "Invoiced Amount", "Billing Variance", "Unbilled Closed Cases",
               "Unbilled Revenue", "Cases Billed More Than Once", "Cases With Amount Mismatch"}
     assert needed <= defined, needed - defined
+
+
+def test_no_investigator_is_booked_over_capacity(built):
+    # regression: an earlier generator piled backlog onto new hires; the Power BI
+    # utilization page showed them at 117-156% of capacity
+    _, d = built
+    cap = d["investigator"].set_index("investigator_id")["hire_date"].map(kpi.months_active) * 160
+    util = d["case"].groupby("investigator_id")["hours"].sum() / cap
+    assert util.max() < 1.0

@@ -3,190 +3,190 @@
     "Total Cases": 6000,
     "Closed Cases": 5843,
     "Open Cases": 157,
-    "Total Revenue": 6201652.19,
-    "Total Cost": 3378739.26,
-    "Gross Margin": 2822912.93,
-    "Margin %": 0.4552,
-    "Avg Turnaround Days": 16.38,
-    "On-Time %": 0.7215,
-    "Success Rate": 0.6356,
-    "Avg QA Score": 88.02,
-    "Total Hours": 65989.3,
+    "Total Revenue": 6263874.9,
+    "Total Cost": 3411750.09,
+    "Gross Margin": 2852124.81,
+    "Margin %": 0.4553,
+    "Avg Turnaround Days": 16.37,
+    "On-Time %": 0.7263,
+    "Success Rate": 0.6382,
+    "Avg QA Score": 88.1,
+    "Total Hours": 66565.3,
     "Capacity Hours": 94560,
-    "Utilization %": 0.6979
+    "Utilization %": 0.7039
   },
   "time_intelligence": {
-    "Revenue YTD (2026)": 3235446.13,
-    "Revenue PY YTD (2025)": 1984860.52,
-    "Revenue YoY %": 0.6301,
-    "Cases Opened YTD (2026)": 2945
+    "Revenue YTD (2026)": 3061059.2,
+    "Revenue PY YTD (2025)": 2241685.68,
+    "Revenue YoY %": 0.3655,
+    "Cases Opened YTD (2026)": 2842
   },
   "breakdowns": {
     "by_line_of_business": [
       {
         "line_of_business": "Disability",
-        "revenue": 1061919.88,
-        "cost": 579215.93,
-        "margin_pct": 0.4546,
-        "share_of_revenue": 0.1712
+        "revenue": 1066859.96,
+        "cost": 580113.94,
+        "margin_pct": 0.4562,
+        "share_of_revenue": 0.1703
       },
       {
         "line_of_business": "Liability",
-        "revenue": 1830643.76,
-        "cost": 994656.57,
-        "margin_pct": 0.4567,
-        "share_of_revenue": 0.2952
+        "revenue": 1842338.12,
+        "cost": 1003013.45,
+        "margin_pct": 0.4556,
+        "share_of_revenue": 0.2941
       },
       {
         "line_of_business": "Workers' Comp",
-        "revenue": 3309088.55,
-        "cost": 1804866.76,
-        "margin_pct": 0.4546,
-        "share_of_revenue": 0.5336
+        "revenue": 3354676.82,
+        "cost": 1828622.7,
+        "margin_pct": 0.4549,
+        "share_of_revenue": 0.5356
       }
     ],
     "by_service": [
       {
         "service": "Claims Investigation",
-        "cases": 1436,
-        "revenue": 1541058.75,
-        "success_rate": 0.8064066852367688
+        "cases": 1438,
+        "revenue": 1543140.5,
+        "success_rate": 0.7739916550764951
       },
       {
         "service": "Net-Sweep",
         "cases": 1182,
-        "revenue": 431772.39,
-        "success_rate": 0.5482233502538071
+        "revenue": 433204.64,
+        "success_rate": 0.5710659898477157
       },
       {
         "service": "Remote Surveillance",
-        "cases": 574,
-        "revenue": 439370.75,
-        "success_rate": 0.3989547038327526
+        "cases": 573,
+        "revenue": 431028.5,
+        "success_rate": 0.5026178010471204
       },
       {
         "service": "Surveillance",
-        "cases": 2651,
-        "revenue": 3789450.3,
-        "success_rate": 0.6333459072048284
+        "cases": 2650,
+        "revenue": 3856501.26,
+        "success_rate": 0.6237735849056604
       }
     ],
     "top_5_investigators_by_revenue": [
       {
-        "investigator_id": "I028",
-        "revenue": 242412.12
+        "investigator_id": "I029",
+        "revenue": 265428.0
       },
       {
-        "investigator_id": "I004",
-        "revenue": 232295.37
+        "investigator_id": "I014",
+        "revenue": 253872.38
       },
       {
-        "investigator_id": "I018",
-        "revenue": 225492.51
-      },
-      {
-        "investigator_id": "I010",
-        "revenue": 223975.77
+        "investigator_id": "I030",
+        "revenue": 253105.02
       },
       {
         "investigator_id": "I017",
-        "revenue": 221877.64
+        "revenue": 240172.49
+      },
+      {
+        "investigator_id": "I003",
+        "revenue": 238670.77
       }
     ]
   },
   "reconciliation": {
-    "Invoiced Amount": 6174729.84,
-    "Billing Variance": -26922.35,
+    "Invoiced Amount": 6236242.48,
+    "Billing Variance": -27632.42,
     "Unbilled Closed Cases": 40,
-    "Unbilled Revenue": 41644.0,
+    "Unbilled Revenue": 44390.13,
     "Cases Billed More Than Once": 15,
     "Cases With Amount Mismatch": 25,
     "_ids": {
       "unbilled": [
-        "K00184",
-        "K00318",
-        "K00360",
-        "K00465",
-        "K00544",
-        "K00804",
-        "K01203",
-        "K01209",
-        "K01287",
-        "K01470",
-        "K01571",
-        "K01577",
-        "K01851",
-        "K01923",
-        "K01945",
-        "K02148",
+        "K00017",
+        "K00179",
+        "K00206",
+        "K00250",
+        "K00410",
+        "K00834",
+        "K01707",
+        "K02223",
         "K02242",
-        "K02987",
-        "K03347",
-        "K03360",
-        "K03564",
-        "K03734",
-        "K03965",
-        "K04019",
-        "K04025",
-        "K04043",
-        "K04178",
-        "K04309",
-        "K04565",
-        "K04636",
-        "K04644",
-        "K04948",
-        "K04994",
-        "K05016",
-        "K05053",
-        "K05311",
-        "K05632",
-        "K05641",
-        "K05655",
-        "K05792"
+        "K02335",
+        "K02447",
+        "K02481",
+        "K02593",
+        "K02625",
+        "K02854",
+        "K02904",
+        "K03094",
+        "K03383",
+        "K03682",
+        "K03847",
+        "K04119",
+        "K04145",
+        "K04212",
+        "K04248",
+        "K04290",
+        "K04291",
+        "K04496",
+        "K04519",
+        "K04598",
+        "K04648",
+        "K04852",
+        "K04933",
+        "K05172",
+        "K05267",
+        "K05389",
+        "K05571",
+        "K05623",
+        "K05658",
+        "K05715",
+        "K05841"
       ],
       "duplicate": [
-        "K00005",
-        "K00281",
-        "K00402",
-        "K00946",
-        "K01026",
-        "K01297",
-        "K01826",
-        "K01910",
-        "K02105",
-        "K02275",
-        "K02614",
-        "K03088",
-        "K04333",
-        "K04635",
-        "K05361"
+        "K00069",
+        "K00743",
+        "K01394",
+        "K02638",
+        "K02870",
+        "K03127",
+        "K03621",
+        "K03965",
+        "K04053",
+        "K04159",
+        "K04488",
+        "K05379",
+        "K05541",
+        "K05596",
+        "K05682"
       ],
       "mismatch": [
-        "K00451",
-        "K00495",
-        "K00787",
-        "K01131",
+        "K00036",
+        "K00074",
+        "K00191",
+        "K00322",
+        "K00334",
+        "K00378",
+        "K00415",
+        "K00446",
+        "K01253",
+        "K01366",
+        "K01447",
         "K01535",
-        "K02158",
-        "K02206",
-        "K02405",
-        "K02781",
-        "K03257",
-        "K03352",
-        "K03471",
-        "K03558",
-        "K03670",
-        "K03706",
-        "K03838",
-        "K04150",
-        "K04207",
-        "K04590",
-        "K04760",
-        "K04896",
-        "K05302",
-        "K05321",
-        "K05702",
-        "K05776"
+        "K02057",
+        "K02148",
+        "K02708",
+        "K02953",
+        "K03192",
+        "K03270",
+        "K03589",
+        "K03960",
+        "K04796",
+        "K04945",
+        "K05438",
+        "K05562",
+        "K05946"
       ]
     }
   }

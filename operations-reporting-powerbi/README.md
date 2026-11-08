@@ -51,15 +51,31 @@ amount. The reconciliation measures find all of them (checked in tests).
 
 | measure | expected |
 |---|---:|
-| Total Revenue | 6,201,652.19 |
-| Margin % | 45.52% |
-| On-Time % | 72.15% |
-| Utilization % | 69.79% |
-| Revenue YoY % (Jan–Sep 2026 vs 2025) | 63.01% |
-| Unbilled Closed Cases / Revenue | 40 / 41,644.00 |
-| Billing Variance | −26,922.35 |
+| Total Revenue | 6,263,874.90 |
+| Margin % | 45.53% |
+| On-Time % | 72.63% |
+| Utilization % | 70.39% |
+| Revenue YoY % (Jan–Sep 2026 vs 2025) | 36.55% |
+| Unbilled Closed Cases / Revenue | 40 / 44,390.13 |
+| Billing Variance | −27,632.42 |
 
 Full list: `results/expected_kpis.md`.
+
+## What the dashboard caught
+
+The first build of the Investigators page showed three investigators at
+**117–156% utilization**. Tracing it back, the data generator had assigned
+cases to investigators before their hire date and then pushed those cases'
+open dates forward, piling a backlog onto new hires. The generator now only
+assigns a case to someone already employed when it opens, and a regression
+test keeps every investigator under 100% of capacity.
+
+## Report
+
+![Executive overview](results/page1_overview.png)
+![Operations](results/page2_operations.png)
+![Investigators](results/page3_investigators.png)
+![Billing reconciliation](results/page4_reconciliation.png)
 
 ## Build it (Power BI Desktop, ~1–2 hours)
 
@@ -77,12 +93,12 @@ Full list: `results/expected_kpis.md`.
 
 ## Tests
 
-`python -m pytest tests -v` — 8 tests: referential integrity of the star
+`python -m pytest tests -v` — 9 tests: referential integrity of the star
 schema, no case opened before its investigator was hired, open cases carry
 no financials, reconciliation recovers **exactly** the injected defects, KPI
 identities hold, the `Months Active` logic matches DAX `DATEDIFF`, YTD vs
-prior year compares the same months, and every reference KPI has a DAX
-measure. Four deliberate code mutations (wrong reconciliation filter,
+prior year compares the same months, every reference KPI has a DAX
+measure, and no investigator is booked over capacity. Four deliberate code mutations (wrong reconciliation filter,
 off-by-one months, full-year prior period, inner instead of left join) are
 each caught.
 
