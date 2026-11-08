@@ -3,6 +3,7 @@
 //  Create each one in Power BI Desktop: Modeling > New measure (on the
 //  table named in the header comment). Display folders are suggestions.
 //  Every measure has an expected value in results/expected_kpis.md.
+//  Table names are quoted ('Cases') so they parse in every Power BI locale.
 // =====================================================================
 
 // ---------- Calculated column (table: Investigator) ----------
@@ -15,25 +16,25 @@ DATEDIFF (
 ) + 1
 
 // ---------- Volume (table: Cases) ----------
-Total Cases = COUNTROWS ( Cases )
+Total Cases = COUNTROWS ( 'Cases' )
 
 Closed Cases =
-CALCULATE ( COUNTROWS ( Cases ), NOT ISBLANK ( Cases[close_date] ) )
+CALCULATE ( COUNTROWS ( 'Cases' ), NOT ISBLANK ( 'Cases'[close_date] ) )
 
 Open Cases =
-CALCULATE ( COUNTROWS ( Cases ), ISBLANK ( Cases[close_date] ) )
+CALCULATE ( COUNTROWS ( 'Cases' ), ISBLANK ( 'Cases'[close_date] ) )
 
 // Cases counted by OPEN date (uses the inactive relationship)
 Cases Opened =
 CALCULATE (
-    COUNTROWS ( Cases ),
-    USERELATIONSHIP ( Cases[open_date], 'Date'[Date] )
+    COUNTROWS ( 'Cases' ),
+    USERELATIONSHIP ( 'Cases'[open_date], 'Date'[Date] )
 )
 
 // ---------- Financial ----------
-Revenue = SUM ( Cases[revenue] )
+Revenue = SUM ( 'Cases'[revenue] )
 
-Cost = SUM ( Cases[cost] )
+Cost = SUM ( 'Cases'[cost] )
 
 Gross Margin = [Revenue] - [Cost]
 
@@ -57,17 +58,17 @@ DIVIDE ( [Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD] )
 // ---------- Service quality ----------
 Avg Turnaround Days =
 AVERAGEX (
-    FILTER ( Cases, NOT ISBLANK ( Cases[close_date] ) ),
-    DATEDIFF ( Cases[open_date], Cases[close_date], DAY )
+    FILTER ( 'Cases', NOT ISBLANK ( 'Cases'[close_date] ) ),
+    DATEDIFF ( 'Cases'[open_date], 'Cases'[close_date], DAY )
 )
 
 On-Time % =
 DIVIDE (
     COUNTROWS (
         FILTER (
-            Cases,
-            NOT ISBLANK ( Cases[close_date] )
-                && DATEDIFF ( Cases[open_date], Cases[close_date], DAY ) <= Cases[due_days]
+            'Cases',
+            NOT ISBLANK ( 'Cases'[close_date] )
+                && DATEDIFF ( 'Cases'[open_date], 'Cases'[close_date], DAY ) <= 'Cases'[due_days]
         )
     ),
     [Closed Cases]
@@ -75,14 +76,14 @@ DIVIDE (
 
 Success Rate =
 DIVIDE (
-    CALCULATE ( COUNTROWS ( Cases ), Cases[activity_obtained] = TRUE () ),
+    CALCULATE ( COUNTROWS ( 'Cases' ), 'Cases'[activity_obtained] = TRUE () ),
     [Closed Cases]
 )
 
-Avg QA Score = AVERAGE ( Cases[qa_score] )
+Avg QA Score = AVERAGE ( 'Cases'[qa_score] )
 
 // ---------- Investigator utilization ----------
-Total Hours = SUM ( Cases[hours] )
+Total Hours = SUM ( 'Cases'[hours] )
 
 Capacity Hours =
 SUMX ( Investigator, Investigator[Months Active] * Investigator[monthly_capacity_hours] )
@@ -103,8 +104,8 @@ Billing Variance = [Invoiced Amount] - [Revenue]
 Unbilled Closed Cases =
 COUNTROWS (
     FILTER (
-        Cases,
-        NOT ISBLANK ( Cases[close_date] )
+        'Cases',
+        NOT ISBLANK ( 'Cases'[close_date] )
             && ISBLANK ( CALCULATE ( COUNTROWS ( Invoices ) ) )
     )
 )
@@ -112,22 +113,22 @@ COUNTROWS (
 Unbilled Revenue =
 SUMX (
     FILTER (
-        Cases,
-        NOT ISBLANK ( Cases[close_date] )
+        'Cases',
+        NOT ISBLANK ( 'Cases'[close_date] )
             && ISBLANK ( CALCULATE ( COUNTROWS ( Invoices ) ) )
     ),
-    Cases[revenue]
+    'Cases'[revenue]
 )
 
 Cases Billed More Than Once =
-COUNTROWS ( FILTER ( Cases, CALCULATE ( COUNTROWS ( Invoices ) ) > 1 ) )
+COUNTROWS ( FILTER ( 'Cases', CALCULATE ( COUNTROWS ( Invoices ) ) > 1 ) )
 
 Cases With Amount Mismatch =
 COUNTROWS (
     FILTER (
-        Cases,
+        'Cases',
         CALCULATE ( COUNTROWS ( Invoices ) ) = 1
-            && ABS ( CALCULATE ( SUM ( Invoices[amount] ) ) - Cases[revenue] ) > 0.01
+            && ABS ( CALCULATE ( SUM ( Invoices[amount] ) ) - 'Cases'[revenue] ) > 0.01
     )
 )
 
@@ -138,10 +139,10 @@ VAR billed = CALCULATE ( SUM ( Invoices[amount] ) )
 RETURN
     SWITCH (
         TRUE (),
-        NOT HASONEVALUE ( Cases[case_id] ), BLANK (),
-        ISBLANK ( SELECTEDVALUE ( Cases[close_date] ) ), "Open",
+        NOT HASONEVALUE ( 'Cases'[case_id] ), BLANK (),
+        ISBLANK ( SELECTEDVALUE ( 'Cases'[close_date] ) ), "Open",
         ISBLANK ( n ), "Unbilled",
         n > 1, "Billed more than once",
-        ABS ( billed - SELECTEDVALUE ( Cases[revenue] ) ) > 0.01, "Amount mismatch",
+        ABS ( billed - SELECTEDVALUE ( 'Cases'[revenue] ) ) > 0.01, "Amount mismatch",
         "OK"
     )
