@@ -4,6 +4,8 @@
 //  table named in the header comment). Display folders are suggestions.
 //  Every measure has an expected value in results/expected_kpis.md.
 //  Table names are quoted ('Cases') so they parse in every Power BI locale.
+//  Measures are 'Total Revenue' / 'Total Cost' because Power BI names are
+//  case-insensitive and would clash with the revenue / cost columns.
 // =====================================================================
 
 // ---------- Calculated column (table: Investigator) ----------
@@ -32,22 +34,22 @@ CALCULATE (
 )
 
 // ---------- Financial ----------
-Revenue = SUM ( 'Cases'[revenue] )
+Total Revenue = SUM ( 'Cases'[revenue] )
 
-Cost = SUM ( 'Cases'[cost] )
+Total Cost = SUM ( 'Cases'[cost] )
 
-Gross Margin = [Revenue] - [Cost]
+Gross Margin = [Total Revenue] - [Total Cost]
 
-Margin % = DIVIDE ( [Gross Margin], [Revenue] )
+Margin % = DIVIDE ( [Gross Margin], [Total Revenue] )
 
 Revenue Share % =
 DIVIDE (
-    [Revenue],
-    CALCULATE ( [Revenue], ALL ( Client[line_of_business] ) )
+    [Total Revenue],
+    CALCULATE ( [Total Revenue], ALL ( Client[line_of_business] ) )
 )
 
 // ---------- Time intelligence (Date table must end 2026-09-30) ----------
-Revenue YTD = TOTALYTD ( [Revenue], 'Date'[Date] )
+Revenue YTD = TOTALYTD ( [Total Revenue], 'Date'[Date] )
 
 Revenue PY YTD =
 CALCULATE ( [Revenue YTD], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
@@ -93,13 +95,13 @@ Utilization % = DIVIDE ( [Total Hours], [Capacity Hours] )
 Investigator Revenue Rank =
 IF (
     HASONEVALUE ( Investigator[investigator_id] ),
-    RANKX ( ALL ( Investigator ), [Revenue] )
+    RANKX ( ALL ( Investigator ), [Total Revenue] )
 )
 
 // ---------- Billing reconciliation (table: Invoices) ----------
 Invoiced Amount = SUM ( Invoices[amount] )
 
-Billing Variance = [Invoiced Amount] - [Revenue]
+Billing Variance = [Invoiced Amount] - [Total Revenue]
 
 Unbilled Closed Cases =
 COUNTROWS (

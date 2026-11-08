@@ -42,7 +42,7 @@ amount. The reconciliation measures find all of them (checked in tests).
 
 ## Report pages
 
-1. **Executive overview** — cards (Revenue, Gross Margin, Margin %, Revenue YoY %, Open Cases), revenue by month (line), revenue by line of business (bar with Revenue Share %).
+1. **Executive overview** — cards (Total Revenue, Gross Margin, Margin %, Revenue YoY %, Open Cases), revenue by month (line), revenue by line of business (bar with Revenue Share %).
 2. **Operations** — cases opened vs closed by month, Avg Turnaround Days and On-Time % by service, Success Rate by service, Avg QA Score.
 3. **Investigators** — table with Utilization %, Revenue, Investigator Revenue Rank, Success Rate; slicer by region.
 4. **Billing reconciliation** — cards (Invoiced Amount, Billing Variance, Unbilled Closed Cases, Cases Billed More Than Once, Cases With Amount Mismatch) and a case-level table filtered to `Reconciliation Status <> "OK"`.
@@ -51,7 +51,7 @@ amount. The reconciliation measures find all of them (checked in tests).
 
 | measure | expected |
 |---|---:|
-| Revenue | 6,201,652.19 |
+| Total Revenue | 6,201,652.19 |
 | Margin % | 45.52% |
 | On-Time % | 72.15% |
 | Utilization % | 69.79% |

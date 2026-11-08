@@ -57,7 +57,7 @@ def test_core_kpis_are_consistent(built):
     _, d = built
     k = kpi.core_kpis(d)
     assert k["Closed Cases"] + k["Open Cases"] == k["Total Cases"]
-    assert k["Gross Margin"] == pytest.approx(k["Revenue"] - k["Cost"], abs=0.01)
+    assert k["Gross Margin"] == pytest.approx(k["Total Revenue"] - k["Total Cost"], abs=0.01)
     assert 0 < k["Utilization %"] < 1 and 0 < k["On-Time %"] < 1
 
 
@@ -80,7 +80,7 @@ def test_time_intelligence_compares_same_months():
 def test_every_reference_kpi_has_a_dax_measure():
     dax = (ROOT / "powerbi" / "measures.dax").read_text()
     defined = set(re.findall(r"^([A-Za-z][\w %\-]*?) =", dax, flags=re.M))
-    needed = {"Total Cases", "Closed Cases", "Open Cases", "Revenue", "Cost", "Gross Margin", "Margin %",
+    needed = {"Total Cases", "Closed Cases", "Open Cases", "Total Revenue", "Total Cost", "Gross Margin", "Margin %",
               "Avg Turnaround Days", "On-Time %", "Success Rate", "Avg QA Score", "Total Hours",
               "Capacity Hours", "Utilization %", "Revenue YTD", "Revenue PY YTD", "Revenue YoY %",
               "Cases Opened", "Invoiced Amount", "Billing Variance", "Unbilled Closed Cases",

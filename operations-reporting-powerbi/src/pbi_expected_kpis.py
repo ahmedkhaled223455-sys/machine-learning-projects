@@ -47,8 +47,8 @@ def core_kpis(d):
         "Total Cases": int(len(c)),
         "Closed Cases": int(len(closed)),
         "Open Cases": int(c["close_date"].isna().sum()),
-        "Revenue": round(float(revenue), 2),
-        "Cost": round(float(cost), 2),
+        "Total Revenue": round(float(revenue), 2),
+        "Total Cost": round(float(cost), 2),
         "Gross Margin": round(float(revenue - cost), 2),
         "Margin %": round(float((revenue - cost) / revenue), 4),
         "Avg Turnaround Days": round(float(turnaround.mean()), 2),
@@ -99,7 +99,7 @@ def reconciliation(d):
     mismatched = single[(single["invoiced"] - single["revenue"]).abs() > 0.01]
     return {
         "Invoiced Amount": round(float(inv["amount"].sum()), 2),
-        "Billing Variance (Invoiced - Revenue)": round(float(inv["amount"].sum() - closed["revenue"].sum()), 2),
+        "Billing Variance": round(float(inv["amount"].sum() - closed["revenue"].sum()), 2),
         "Unbilled Closed Cases": int(len(unbilled)),
         "Unbilled Revenue": round(float(unbilled["revenue"].sum()), 2),
         "Cases Billed More Than Once": int(len(dupes)),
