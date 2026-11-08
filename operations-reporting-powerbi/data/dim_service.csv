@@ -1,0 +1,5 @@
+service_id,service,bill_rate,cost_rate,typical_hours
+S1,Surveillance,95.0,52.0,14.0
+S2,Claims Investigation,110.0,60.0,9.0
+S3,Net-Sweep,85.0,38.0,4.0
+S4,Remote Surveillance,70.0,30.0,10.0

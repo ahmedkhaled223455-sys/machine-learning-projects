@@ -1,0 +1,37 @@
+// Run in Power BI Desktop > DAX query view (or DAX Studio) after building
+// the model. Compare every number with results/expected_kpis.md.
+EVALUATE
+ROW (
+    "Total Cases", [Total Cases],
+    "Closed Cases", [Closed Cases],
+    "Open Cases", [Open Cases],
+    "Revenue", [Revenue],
+    "Cost", [Cost],
+    "Gross Margin", [Gross Margin],
+    "Margin %", [Margin %],
+    "Avg Turnaround Days", [Avg Turnaround Days],
+    "On-Time %", [On-Time %],
+    "Success Rate", [Success Rate],
+    "Avg QA Score", [Avg QA Score],
+    "Total Hours", [Total Hours],
+    "Capacity Hours", [Capacity Hours],
+    "Utilization %", [Utilization %],
+    "Invoiced Amount", [Invoiced Amount],
+    "Billing Variance", [Billing Variance],
+    "Unbilled Closed Cases", [Unbilled Closed Cases],
+    "Unbilled Revenue", [Unbilled Revenue],
+    "Cases Billed More Than Once", [Cases Billed More Than Once],
+    "Cases With Amount Mismatch", [Cases With Amount Mismatch]
+)
+
+// Time intelligence: evaluated in the context of year 2026
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "Revenue YTD", [Revenue YTD],
+        "Revenue PY YTD", [Revenue PY YTD],
+        "Revenue YoY %", [Revenue YoY %],
+        "Cases Opened", [Cases Opened]
+    ),
+    'Date'[Year] = 2026
+)

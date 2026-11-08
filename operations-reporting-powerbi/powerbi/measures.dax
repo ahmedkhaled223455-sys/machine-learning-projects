@@ -1,0 +1,147 @@
+// =====================================================================
+//  Operations Reporting - DAX measures
+//  Create each one in Power BI Desktop: Modeling > New measure (on the
+//  table named in the header comment). Display folders are suggestions.
+//  Every measure has an expected value in results/expected_kpis.md.
+// =====================================================================
+
+// ---------- Calculated column (table: Investigator) ----------
+// Months the investigator was employed during the reporting period
+Months Active =
+DATEDIFF (
+    MAX ( Investigator[hire_date], DATE ( 2025, 1, 1 ) ),
+    DATE ( 2026, 9, 30 ),
+    MONTH
+) + 1
+
+// ---------- Volume (table: Cases) ----------
+Total Cases = COUNTROWS ( Cases )
+
+Closed Cases =
+CALCULATE ( COUNTROWS ( Cases ), NOT ISBLANK ( Cases[close_date] ) )
+
+Open Cases =
+CALCULATE ( COUNTROWS ( Cases ), ISBLANK ( Cases[close_date] ) )
+
+// Cases counted by OPEN date (uses the inactive relationship)
+Cases Opened =
+CALCULATE (
+    COUNTROWS ( Cases ),
+    USERELATIONSHIP ( Cases[open_date], 'Date'[Date] )
+)
+
+// ---------- Financial ----------
+Revenue = SUM ( Cases[revenue] )
+
+Cost = SUM ( Cases[cost] )
+
+Gross Margin = [Revenue] - [Cost]
+
+Margin % = DIVIDE ( [Gross Margin], [Revenue] )
+
+Revenue Share % =
+DIVIDE (
+    [Revenue],
+    CALCULATE ( [Revenue], ALL ( Client[line_of_business] ) )
+)
+
+// ---------- Time intelligence (Date table must end 2026-09-30) ----------
+Revenue YTD = TOTALYTD ( [Revenue], 'Date'[Date] )
+
+Revenue PY YTD =
+CALCULATE ( [Revenue YTD], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+Revenue YoY % =
+DIVIDE ( [Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD] )
+
+// ---------- Service quality ----------
+Avg Turnaround Days =
+AVERAGEX (
+    FILTER ( Cases, NOT ISBLANK ( Cases[close_date] ) ),
+    DATEDIFF ( Cases[open_date], Cases[close_date], DAY )
+)
+
+On-Time % =
+DIVIDE (
+    COUNTROWS (
+        FILTER (
+            Cases,
+            NOT ISBLANK ( Cases[close_date] )
+                && DATEDIFF ( Cases[open_date], Cases[close_date], DAY ) <= Cases[due_days]
+        )
+    ),
+    [Closed Cases]
+)
+
+Success Rate =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( Cases ), Cases[activity_obtained] = TRUE () ),
+    [Closed Cases]
+)
+
+Avg QA Score = AVERAGE ( Cases[qa_score] )
+
+// ---------- Investigator utilization ----------
+Total Hours = SUM ( Cases[hours] )
+
+Capacity Hours =
+SUMX ( Investigator, Investigator[Months Active] * Investigator[monthly_capacity_hours] )
+
+Utilization % = DIVIDE ( [Total Hours], [Capacity Hours] )
+
+Investigator Revenue Rank =
+IF (
+    HASONEVALUE ( Investigator[investigator_id] ),
+    RANKX ( ALL ( Investigator ), [Revenue] )
+)
+
+// ---------- Billing reconciliation (table: Invoices) ----------
+Invoiced Amount = SUM ( Invoices[amount] )
+
+Billing Variance = [Invoiced Amount] - [Revenue]
+
+Unbilled Closed Cases =
+COUNTROWS (
+    FILTER (
+        Cases,
+        NOT ISBLANK ( Cases[close_date] )
+            && ISBLANK ( CALCULATE ( COUNTROWS ( Invoices ) ) )
+    )
+)
+
+Unbilled Revenue =
+SUMX (
+    FILTER (
+        Cases,
+        NOT ISBLANK ( Cases[close_date] )
+            && ISBLANK ( CALCULATE ( COUNTROWS ( Invoices ) ) )
+    ),
+    Cases[revenue]
+)
+
+Cases Billed More Than Once =
+COUNTROWS ( FILTER ( Cases, CALCULATE ( COUNTROWS ( Invoices ) ) > 1 ) )
+
+Cases With Amount Mismatch =
+COUNTROWS (
+    FILTER (
+        Cases,
+        CALCULATE ( COUNTROWS ( Invoices ) ) = 1
+            && ABS ( CALCULATE ( SUM ( Invoices[amount] ) ) - Cases[revenue] ) > 0.01
+    )
+)
+
+// Row-level flag for the reconciliation table visual
+Reconciliation Status =
+VAR n = CALCULATE ( COUNTROWS ( Invoices ) )
+VAR billed = CALCULATE ( SUM ( Invoices[amount] ) )
+RETURN
+    SWITCH (
+        TRUE (),
+        NOT HASONEVALUE ( Cases[case_id] ), BLANK (),
+        ISBLANK ( SELECTEDVALUE ( Cases[close_date] ) ), "Open",
+        ISBLANK ( n ), "Unbilled",
+        n > 1, "Billed more than once",
+        ABS ( billed - SELECTEDVALUE ( Cases[revenue] ) ) > 0.01, "Amount mismatch",
+        "OK"
+    )

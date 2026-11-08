@@ -1,0 +1,41 @@
+client_id,client_name,line_of_business,region
+C001,Carrier 01,Liability,Midwest
+C002,Carrier 02,Disability,Southeast
+C003,Carrier 03,Liability,West
+C004,Carrier 04,Workers' Comp,West
+C005,Carrier 05,Workers' Comp,Northeast
+C006,Carrier 06,Disability,Midwest
+C007,Carrier 07,Workers' Comp,West
+C008,Carrier 08,Disability,West
+C009,Carrier 09,Liability,Southwest
+C010,Carrier 10,Workers' Comp,Southwest
+C011,Carrier 11,Workers' Comp,Northeast
+C012,Carrier 12,Workers' Comp,Southwest
+C013,Carrier 13,Workers' Comp,Midwest
+C014,Carrier 14,Workers' Comp,Northeast
+C015,Carrier 15,Liability,Southeast
+C016,Carrier 16,Liability,Midwest
+C017,Carrier 17,Disability,Southwest
+C018,Carrier 18,Liability,Midwest
+C019,Carrier 19,Liability,Southwest
+C020,Carrier 20,Disability,West
+C021,Carrier 21,Workers' Comp,Southwest
+C022,Carrier 22,Workers' Comp,Southeast
+C023,Carrier 23,Liability,Southwest
+C024,Carrier 24,Workers' Comp,Midwest
+C025,Carrier 25,Workers' Comp,Northeast
+C026,Carrier 26,Liability,Northeast
+C027,Carrier 27,Workers' Comp,Southwest
+C028,Carrier 28,Disability,Southeast
+C029,Carrier 29,Liability,Midwest
+C030,Carrier 30,Liability,Southeast
+C031,Carrier 31,Workers' Comp,Southeast
+C032,Carrier 32,Workers' Comp,Northeast
+C033,Carrier 33,Workers' Comp,Southeast
+C034,Carrier 34,Workers' Comp,West
+C035,Carrier 35,Liability,Midwest
+C036,Carrier 36,Workers' Comp,Southeast
+C037,Carrier 37,Workers' Comp,Midwest
+C038,Carrier 38,Workers' Comp,West
+C039,Carrier 39,Disability,Southeast
+C040,Carrier 40,Workers' Comp,Midwest

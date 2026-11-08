@@ -1,0 +1,193 @@
+{
+  "core": {
+    "Total Cases": 6000,
+    "Closed Cases": 5843,
+    "Open Cases": 157,
+    "Revenue": 6201652.19,
+    "Cost": 3378739.26,
+    "Gross Margin": 2822912.93,
+    "Margin %": 0.4552,
+    "Avg Turnaround Days": 16.38,
+    "On-Time %": 0.7215,
+    "Success Rate": 0.6356,
+    "Avg QA Score": 88.02,
+    "Total Hours": 65989.3,
+    "Capacity Hours": 94560,
+    "Utilization %": 0.6979
+  },
+  "time_intelligence": {
+    "Revenue YTD (2026)": 3235446.13,
+    "Revenue PY YTD (2025)": 1984860.52,
+    "Revenue YoY %": 0.6301,
+    "Cases Opened YTD (2026)": 2945
+  },
+  "breakdowns": {
+    "by_line_of_business": [
+      {
+        "line_of_business": "Disability",
+        "revenue": 1061919.88,
+        "cost": 579215.93,
+        "margin_pct": 0.4546,
+        "share_of_revenue": 0.1712
+      },
+      {
+        "line_of_business": "Liability",
+        "revenue": 1830643.76,
+        "cost": 994656.57,
+        "margin_pct": 0.4567,
+        "share_of_revenue": 0.2952
+      },
+      {
+        "line_of_business": "Workers' Comp",
+        "revenue": 3309088.55,
+        "cost": 1804866.76,
+        "margin_pct": 0.4546,
+        "share_of_revenue": 0.5336
+      }
+    ],
+    "by_service": [
+      {
+        "service": "Claims Investigation",
+        "cases": 1436,
+        "revenue": 1541058.75,
+        "success_rate": 0.8064066852367688
+      },
+      {
+        "service": "Net-Sweep",
+        "cases": 1182,
+        "revenue": 431772.39,
+        "success_rate": 0.5482233502538071
+      },
+      {
+        "service": "Remote Surveillance",
+        "cases": 574,
+        "revenue": 439370.75,
+        "success_rate": 0.3989547038327526
+      },
+      {
+        "service": "Surveillance",
+        "cases": 2651,
+        "revenue": 3789450.3,
+        "success_rate": 0.6333459072048284
+      }
+    ],
+    "top_5_investigators_by_revenue": [
+      {
+        "investigator_id": "I028",
+        "revenue": 242412.12
+      },
+      {
+        "investigator_id": "I004",
+        "revenue": 232295.37
+      },
+      {
+        "investigator_id": "I018",
+        "revenue": 225492.51
+      },
+      {
+        "investigator_id": "I010",
+        "revenue": 223975.77
+      },
+      {
+        "investigator_id": "I017",
+        "revenue": 221877.64
+      }
+    ]
+  },
+  "reconciliation": {
+    "Invoiced Amount": 6174729.84,
+    "Billing Variance (Invoiced - Revenue)": -26922.35,
+    "Unbilled Closed Cases": 40,
+    "Unbilled Revenue": 41644.0,
+    "Cases Billed More Than Once": 15,
+    "Cases With Amount Mismatch": 25,
+    "_ids": {
+      "unbilled": [
+        "K00184",
+        "K00318",
+        "K00360",
+        "K00465",
+        "K00544",
+        "K00804",
+        "K01203",
+        "K01209",
+        "K01287",
+        "K01470",
+        "K01571",
+        "K01577",
+        "K01851",
+        "K01923",
+        "K01945",
+        "K02148",
+        "K02242",
+        "K02987",
+        "K03347",
+        "K03360",
+        "K03564",
+        "K03734",
+        "K03965",
+        "K04019",
+        "K04025",
+        "K04043",
+        "K04178",
+        "K04309",
+        "K04565",
+        "K04636",
+        "K04644",
+        "K04948",
+        "K04994",
+        "K05016",
+        "K05053",
+        "K05311",
+        "K05632",
+        "K05641",
+        "K05655",
+        "K05792"
+      ],
+      "duplicate": [
+        "K00005",
+        "K00281",
+        "K00402",
+        "K00946",
+        "K01026",
+        "K01297",
+        "K01826",
+        "K01910",
+        "K02105",
+        "K02275",
+        "K02614",
+        "K03088",
+        "K04333",
+        "K04635",
+        "K05361"
+      ],
+      "mismatch": [
+        "K00451",
+        "K00495",
+        "K00787",
+        "K01131",
+        "K01535",
+        "K02158",
+        "K02206",
+        "K02405",
+        "K02781",
+        "K03257",
+        "K03352",
+        "K03471",
+        "K03558",
+        "K03670",
+        "K03706",
+        "K03838",
+        "K04150",
+        "K04207",
+        "K04590",
+        "K04760",
+        "K04896",
+        "K05302",
+        "K05321",
+        "K05702",
+        "K05776"
+      ]
+    }
+  }
+}

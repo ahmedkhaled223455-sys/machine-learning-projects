@@ -1,0 +1,12 @@
+// Modeling > New table. Then: Table tools > Mark as date table (column Date).
+// The table ends on 2026-09-30 on purpose: TOTALYTD / SAMEPERIODLASTYEAR then
+// compare Jan-Sep 2026 with Jan-Sep 2025 instead of a full 2025.
+Date =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2025, 1, 1 ), DATE ( 2026, 9, 30 ) ),
+    "Year", YEAR ( [Date] ),
+    "Quarter", "Q" & QUARTER ( [Date] ),
+    "Month Number", MONTH ( [Date] ),
+    "Month", FORMAT ( [Date], "MMM" ),
+    "Year-Month", FORMAT ( [Date], "YYYY-MM" )
+)

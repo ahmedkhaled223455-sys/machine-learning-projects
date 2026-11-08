@@ -72,6 +72,10 @@ jobs:
             run: |
               python src/generate_prices.py
               python src/monitor.py
+          - project: operations-reporting-powerbi
+            run: |
+              python src/pbi_generate_data.py
+              python src/pbi_expected_kpis.py
           - project: ncaa-transfer-portal
             run: |
               python src/generate_data.py
