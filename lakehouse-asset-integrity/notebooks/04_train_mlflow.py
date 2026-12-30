@@ -22,6 +22,8 @@ from segment_risk import RiskModel, roc_auc, budget_metrics, stratified_split
 
 mlflow.set_registry_uri("databricks-uc")
 gold = spark.table("gold_segment_features").toPandas()
+# Spark returns DECIMAL for some aggregates; MLflow signatures and JSON input examples need plain floats
+gold[FEATURES] = gold[FEATURES].astype(float)
 
 # COMMAND ----------
 X, y = gold[FEATURES].to_numpy(float), gold[LABEL].to_numpy(int)

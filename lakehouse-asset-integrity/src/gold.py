@@ -24,7 +24,7 @@ ili23 AS (
 ),
 cp AS (
     SELECT segment_id, AVG(pipe_to_soil_mv) AS cp_mean_mv,
-           AVG(CASE WHEN pipe_to_soil_mv > {CP_CRITERION_MV} THEN 1.0 ELSE 0.0 END) AS cp_frac_under_protected
+           AVG(CAST(CASE WHEN pipe_to_soil_mv > {CP_CRITERION_MV} THEN 1 ELSE 0 END AS DOUBLE)) AS cp_frac_under_protected
     FROM silver_cp_readings WHERE substr(survey_date, 1, 4) IN ('2019', '2020', '2021') GROUP BY segment_id
 )
 SELECT s.segment_id,
