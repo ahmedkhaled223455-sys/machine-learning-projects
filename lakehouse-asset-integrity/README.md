@@ -32,7 +32,7 @@ error). The answer key is used only to score the contracts, never by the pipelin
 | **Bronze** | raw files loaded **as strings** with ingestion metadata; nothing parsed or dropped | `notebooks/01_bronze_ingest.py` |
 | **Silver** | data contracts applied; passing rows typed and deduplicated into `silver_*`; failing rows written to `quarantine_*` **with the names of the rules they broke**; run summary appended to `dq_results` | `src/contracts.py`, `notebooks/02_silver_contracts.py` |
 | **Gold** | one row per segment as of 2018: age, coating, soil, wall, 2018 ILI counts and depths, 2019–21 CP mean and share of readings above the −850 mV criterion; label from the 2023 run | `src/gold.py`, `notebooks/03_gold_features.py` |
-| **Model** | from-scratch logistic regression vs. two operator baselines, logged to MLflow, registered in Unity Catalog, scores written back to a Delta table | `src/model.py`, `notebooks/04_train_mlflow.py` |
+| **Model** | from-scratch logistic regression vs. two operator baselines, logged to MLflow, registered in Unity Catalog, scores written back to a Delta table | `src/segment_risk.py`, `notebooks/04_train_mlflow.py` |
 
 ### Contracts written once, run on two engines
 

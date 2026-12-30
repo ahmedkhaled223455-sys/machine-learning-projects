@@ -24,7 +24,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 from contracts import CONTRACTS, typed_select_sql, validation_sql  # noqa: E402
 from gold import FEATURES, GOLD_SQL, KPI_SQL, LABEL  # noqa: E402
-from model import RiskModel, budget_metrics, roc_auc, stratified_split  # noqa: E402
+from segment_risk import RiskModel, budget_metrics, roc_auc, stratified_split  # noqa: E402
 
 HERE = os.path.dirname(__file__)
 RAW = os.path.join(HERE, "..", "data", "raw")

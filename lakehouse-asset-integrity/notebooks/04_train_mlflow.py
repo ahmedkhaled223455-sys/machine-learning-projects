@@ -18,7 +18,7 @@ import mlflow
 import pandas as pd
 from mlflow.models import infer_signature
 from gold import FEATURES, LABEL
-from model import RiskModel, roc_auc, budget_metrics, stratified_split
+from segment_risk import RiskModel, roc_auc, budget_metrics, stratified_split
 
 mlflow.set_registry_uri("databricks-uc")
 gold = spark.table("gold_segment_features").toPandas()
@@ -52,7 +52,7 @@ with mlflow.start_run(run_name="segment_risk_logreg") as run:
     sample = gold[FEATURES].head(5)
     mlflow.pyfunc.log_model(
         artifact_path="model", python_model=RiskPyfunc(model),
-        code_paths=[os.path.abspath("../src/model.py"), os.path.abspath("../src/gold.py")],
+        code_paths=[os.path.abspath("../src/segment_risk.py"), os.path.abspath("../src/gold.py")],
         input_example=sample,
         signature=infer_signature(sample, model.predict_proba(sample.to_numpy(float))),
         registered_model_name=f"{catalog}.{schema}.segment_risk_model")

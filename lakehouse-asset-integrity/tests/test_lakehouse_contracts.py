@@ -7,7 +7,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from contracts import SEGMENTS, INSPECTIONS, render, validation_sql  # noqa: E402
-from model import RiskModel, roc_auc, budget_metrics  # noqa: E402
+from segment_risk import RiskModel, roc_auc, budget_metrics  # noqa: E402
 
 
 def _run(con, contract, rows, parents=None):
