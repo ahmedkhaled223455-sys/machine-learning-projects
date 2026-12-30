@@ -1,0 +1,156 @@
+{
+  "bronze_rows": {
+    "segments": 1212,
+    "inspections": 5169,
+    "cp_readings": 6000
+  },
+  "silver": {
+    "segments": {
+      "silver_rows": 1168,
+      "quarantined_rows": 44,
+      "failures_by_rule": {
+        "coating_known": 10,
+        "duplicate_key": 12,
+        "install_year_valid": 8,
+        "wall_thickness_mm_plausible": 15
+      }
+    },
+    "inspections": {
+      "silver_rows": 5007,
+      "quarantined_rows": 162,
+      "failures_by_rule": {
+        "references_segments": 118,
+        "depth_0_100": 20,
+        "duplicate_key": 15,
+        "date_valid": 10
+      }
+    },
+    "cp_readings": {
+      "silver_rows": 5790,
+      "quarantined_rows": 210,
+      "failures_by_rule": {
+        "potential_negative_range": 50,
+        "references_segments": 160
+      }
+    }
+  },
+  "contract_scoring": {
+    "by_defect": {
+      "cp_readings:null_reading": {
+        "injected": 25,
+        "caught": 25
+      },
+      "cp_readings:sign_error": {
+        "injected": 25,
+        "caught": 25
+      },
+      "inspections:bad_date": {
+        "injected": 10,
+        "caught": 10
+      },
+      "inspections:depth_out_of_range": {
+        "injected": 20,
+        "caught": 20
+      },
+      "inspections:duplicate_row": {
+        "injected": 15,
+        "caught": 15
+      },
+      "inspections:orphan_segment": {
+        "injected": 10,
+        "caught": 10
+      },
+      "segments:duplicate_row": {
+        "injected": 12,
+        "caught": 12
+      },
+      "segments:null_install_year": {
+        "injected": 8,
+        "caught": 8
+      },
+      "segments:unknown_coating": {
+        "injected": 10,
+        "caught": 10
+      },
+      "segments:wall_thickness_in_inches": {
+        "injected": 15,
+        "caught": 15
+      }
+    },
+    "overall_recall": 1.0
+  },
+  "gold_rows": 1168,
+  "ml": {
+    "n_train": 818,
+    "n_test": 350,
+    "positive_rate": 0.24315068493150685,
+    "models": {
+      "risk_model": {
+        "roc_auc": 0.887,
+        "budget_10pct": {
+          "budget_frac": 0.1,
+          "digs": 35,
+          "hits": 30,
+          "recall": 0.35294117647058826,
+          "precision": 0.8571428571428571
+        },
+        "budget_20pct": {
+          "budget_frac": 0.2,
+          "digs": 70,
+          "hits": 52,
+          "recall": 0.611764705882353,
+          "precision": 0.7428571428571429
+        }
+      },
+      "baseline_last_ili_depth": {
+        "roc_auc": 0.82,
+        "budget_10pct": {
+          "budget_frac": 0.1,
+          "digs": 35,
+          "hits": 26,
+          "recall": 0.3058823529411765,
+          "precision": 0.7428571428571429
+        },
+        "budget_20pct": {
+          "budget_frac": 0.2,
+          "digs": 70,
+          "hits": 41,
+          "recall": 0.4823529411764706,
+          "precision": 0.5857142857142857
+        }
+      },
+      "baseline_age": {
+        "roc_auc": 0.794,
+        "budget_10pct": {
+          "budget_frac": 0.1,
+          "digs": 35,
+          "hits": 19,
+          "recall": 0.2235294117647059,
+          "precision": 0.5428571428571428
+        },
+        "budget_20pct": {
+          "budget_frac": 0.2,
+          "digs": 70,
+          "hits": 33,
+          "recall": 0.38823529411764707,
+          "precision": 0.4714285714285714
+        }
+      }
+    },
+    "coefficients_standardized": {
+      "age_at_2018": 1.227,
+      "soil_corrosivity": 0.354,
+      "wall_thickness_mm": -0.443,
+      "outer_diameter_in": -0.05,
+      "coat_coal_tar": 0.426,
+      "coat_tape": 0.8,
+      "coat_pe": 0.091,
+      "ili18_count": 0.085,
+      "ili18_max_depth": 0.286,
+      "ili18_mean_depth": 0.059,
+      "ili18_external": -0.06,
+      "cp_mean_mv": 0.653,
+      "cp_frac_under_protected": 0.386
+    }
+  }
+}
